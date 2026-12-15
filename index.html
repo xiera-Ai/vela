@@ -73,10 +73,10 @@ p{margin:0 0 1em}
 
 /* header */
 #hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--tv);transition:transform .7s var(--ease),color .5s}
-#hdr::before{content:"";position:absolute;inset:0;background:var(--nero);opacity:0;transition:opacity .5s;z-index:-1}
-#hdr.solid::before{opacity:.96}
+#hdr::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--nero) 58%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);opacity:0;transition:opacity .5s;z-index:-1}
+#hdr.solid::before{opacity:1}
 #hdr.hide{transform:translateY(-100%)}
-#hdr.on-light{color:var(--ltink)}#hdr.on-light::before{background:var(--lt)}
+#hdr.on-light{color:var(--ltink)}#hdr.on-light::before{background:color-mix(in srgb,var(--lt) 62%,transparent)}
 .brand{display:flex;align-items:center;gap:14px}
 .brand svg{width:22px;height:22px}
 .brand span{font:300 17px/1 'Unbounded',var(--sans);letter-spacing:.42em;margin-right:-.42em}
@@ -629,7 +629,7 @@ $('#qform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;le
 /* header + chapter index */
 const hdr=$('#hdr');let ly=0;
 const onLightAt=y=>$$('.view.on .light,.view.on .pietra').some(l=>{const r=l.getBoundingClientRect();return r.top<y&&r.bottom>y});
-function hdrState(){const y=scrollY;const top=view==='home'||view==='project'?y<innerHeight-100:y<40;hdr.classList.toggle('solid',!top);
+function hdrState(){const y=scrollY;const top=y<24;hdr.classList.toggle('solid',!top);
  hdr.classList.toggle('on-light',!top&&onLightAt(46));
  hdr.classList.toggle('hide',y>ly&&y>300&&!dr.classList.contains('open'));ly=y}
 addEventListener('scroll',hdrState,{passive:true});
