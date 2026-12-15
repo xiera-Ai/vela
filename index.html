@@ -72,8 +72,8 @@ p{margin:0 0 1em}
 #lv i{flex:1;background:var(--nero2);transform:scaleY(0);transform-origin:top;display:block}
 
 /* header */
-#hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--tv);transition:transform .7s var(--ease),color .5s}
-#hdr::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--nero) 55%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .5s;z-index:-1}
+#hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--tv);transition:transform .6s var(--ease);will-change:transform}
+#hdr::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--nero) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .5s;z-index:-1}
 #hdr.solid::before{opacity:1}
 #hdr.hide{transform:translateY(-100%)}
 #hdr.on-light{color:var(--ltink)}#hdr.on-light::before{background:color-mix(in srgb,var(--lt) 62%,transparent)}
@@ -568,7 +568,7 @@ const fine=matchMedia('(pointer:fine)').matches,RM=matchMedia('(prefers-reduced-
 const ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
 const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
 let curF='all',view='',curP=null,booted=false,curW=0;
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
 
 function words(el){const tx=el.textContent;el.innerHTML=tx.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w">${w}</span>`).join('');el.setAttribute('aria-label',tx)}
 const two=n=>String(n).padStart(2,'0');
@@ -629,10 +629,10 @@ $('#qform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;le
 /* header + chapter index */
 const hdr=$('#hdr');let ly=0;
 const onLightAt=y=>$$('.view.on .light,.view.on .pietra').some(l=>{const r=l.getBoundingClientRect();return r.top<y&&r.bottom>y});
-function hdrState(){const y=scrollY;const top=y<8;hdr.classList.toggle('solid',!top);
- hdr.classList.remove('on-light');
- hdr.classList.toggle('hide',y>ly&&y>30&&!dr.classList.contains('open'));ly=y}
-addEventListener('scroll',hdrState,{passive:true});
+let hT=0;function hdrState(){hT=0;const y=Math.max(0,scrollY);const top=y<8;if(hdr._t!==top){hdr._t=top;hdr.classList.toggle('solid',!top)}
+ if(y<=30||dr.classList.contains('open')){hdr.classList.remove('hide');ly=y;return}
+ const d=y-ly;if(Math.abs(d)<8)return;hdr.classList.toggle('hide',d>0);ly=y}
+addEventListener('scroll',()=>{if(!hT)hT=requestAnimationFrame(hdrState)},{passive:true});
 
 /* smooth scroll on mouse */
 let lenis=null;if(fine&&!RM&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0)}
@@ -642,7 +642,7 @@ function scenes(){ScrollTrigger.getAll().forEach(s=>s.kill(true));const V='.view
  if(RM){$$('.fade').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('#dwg [pathLength]').forEach(p=>p.style.strokeDashoffset=0);return}
  $$(V+'.fade,#fin .fade').forEach(el=>{gsap.fromTo(el,{opacity:0,y:22},{opacity:1,y:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
  if(view==='home'){
-  const ws=$$('#stmt .w');ScrollTrigger.create({trigger:'#stmt',start:'top 78%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))}});
+  const ws=$$('#stmt .w');ScrollTrigger.create({trigger:'#stmt',start:'top 78%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);if(n===ws._n)return;ws._n=n;ws.forEach((w,i)=>w.classList.toggle('lit',i<n))}});
   const ps=$$('#dwg [pathLength]');gsap.fromTo(ps,{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',stagger:.08,scrollTrigger:{trigger:'#dwg',start:'top 85%',end:'bottom 55%',scrub:1}});
   gsap.fromTo('#dwg .lbl',{opacity:0},{opacity:1,stagger:.1,scrollTrigger:{trigger:'#dwg',start:'top 55%',once:true}});
   gsap.fromTo('#rail i',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#mt',start:'top 85%',end:'bottom 70%',scrub:true}});
@@ -683,9 +683,9 @@ try{history.scrollRestoration='manual'}catch(e){}
 render();route();
 const pre=$('#pre');
 function warm(){const u=new Set();$$('img').forEach(i=>{if(i.loading==='lazy')i.loading='eager';i.decoding='async'});const add=x=>x&&u.add(x);PROJECTS.forEach(p=>{add(p.img);add(p.after);add(p.before);(p.gallery||[]).forEach(add)});(typeof STEP_IMG!=='undefined'?STEP_IMG:[]).forEach(add);(typeof MATS!=='undefined'?MATS:[]).forEach(m=>add(m.img));['img/studio.jpg','img/studio-sketch.jpg','img/studio-materials.jpg','img/finale.jpg'].forEach(add);SVC_IMG.forEach(add);let q=[...u];const next=()=>{const s=q.splice(0,4);if(!s.length)return;let n=s.length;s.forEach(src=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{if(--n===0)(window.requestIdleCallback||setTimeout)(next)};im.src=src})};next()}
-function boot(){booted=true;document.body.classList.remove('lock');enter();scenes();setTimeout(warm,600)}
+function boot(){booted=true;document.body.classList.remove('lock');enter();scenes();setTimeout(warm,fine?600:1500)}
 if(RM){pre.remove();boot()}else{requestAnimationFrame(()=>pre.classList.add('go'));setTimeout(()=>{pre.classList.add('done');boot();setTimeout(()=>pre.remove(),1300)},1750)}
-addEventListener('load',()=>ScrollTrigger.refresh());let rfT;document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&booted){clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),200)}},true);addEventListener('resize',()=>{clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),250)});
+addEventListener('load',()=>ScrollTrigger.refresh());let rfT;document.addEventListener('load',e=>{if(fine&&e.target.tagName==='IMG'&&booted){clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),200)}},true);let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),250)});
 </script>
 </body>
 </html>
