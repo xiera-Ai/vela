@@ -223,7 +223,7 @@ main{min-height:100vh}
 .fin{position:relative;min-height:max(100svh,760px);display:flex;align-items:flex-start;justify-content:center;text-align:center;overflow:hidden}
 .fin .bgi{position:absolute;inset:0}
 .fin .bgi{top:50%}
-.fin .bgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:saturate(.5) sepia(.2) brightness(.78)}
+.fin .bgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.92)}
 .fin::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,var(--nero) 0%,rgba(18,17,16,0) 22%,rgba(18,17,16,0) 75%,var(--nero) 100%);pointer-events:none}
 .fin .in{position:relative;z-index:2;padding:clamp(90px,12vh,140px) var(--g) 0}
 .fin h2{font-size:clamp(46px,6vw,100px);line-height:1.06;margin:20px 0 36px}
@@ -369,6 +369,15 @@ fieldset{border:0;min-width:0;padding:0;margin:0 0 40px}legend{padding:0;margin-
 #drawer .pan{bottom:auto;max-height:calc(100svh - 24px);overflow:auto}
 #drawer nav{margin:26px 0 30px}
 @media(max-width:760px){#drawer .pan{width:min(330px,calc(100% - 24px));padding-left:22px;padding-right:22px}#drawer nav a b{font-size:24px}#drawer nav{margin:18px 0 24px}}
+
+/* services: one picture per discipline, steps with their pictures */
+.svc .r{grid-template-columns:3.2em 1fr 1fr clamp(150px,17vw,260px);align-items:center}
+.svc .r .sv{aspect-ratio:4/3;border-radius:2px}
+.steps .st{aspect-ratio:4/3;margin-bottom:18px;border-radius:2px}
+@media(max-width:860px){.svc .r{grid-template-columns:1fr}.svc .r .sv{order:-1;aspect-ratio:16/10}}
+/* inner pages end with a short band, the full image finale lives on the home page only */
+body:not([data-view=home]) .fin{min-height:0;padding-bottom:clamp(70px,8vw,120px)}
+body:not([data-view=home]) .fin .bgi{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}#pre{display:none}.hero .media{opacity:1}}
 </style>
 </head>
@@ -448,14 +457,14 @@ fieldset{border:0;min-width:0;padding:0;margin:0 0 40px}legend{padding:0;margin-
 <section class="view" data-v="services">
  <div class="wrap"><div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="nav_services">Services</span></span></h1><div class="sub fade"><span class="mono" data-t="s_three"></span><p data-t="svc_lead"></p></div></div></div>
  <div class="light"><section class="wrap" style="padding-block:clamp(70px,8vw,115px)"><div class="svc" id="svcRows"></div></section></div>
- <div class="wrap" style="padding-top:clamp(80px,10vw,150px)"><div class="fr wide fade"><img src="img/studio-sketch.jpg" alt="Pencil plans and sketches on the studio walnut table" loading="lazy"></div></div>
+ <div class="wrap" style="padding-top:clamp(80px,10vw,150px)"><div class="fr wide fade"><img src="img/atelier-interior.jpg" alt="Inside Atelier Tortona, a converted factory in Milan" loading="lazy"></div></div>
  <section class="wrap" style="padding:clamp(80px,10vw,150px) var(--g)"><h2 class="fade" style="font-size:clamp(52px,7.4vw,120px);margin-bottom:clamp(50px,6vw,90px)"><span data-t="how_a">From line to</span> <em data-t="how_b">light</em></h2><div class="steps" id="steps"></div></section>
 </section>
 
 <!-- STUDIO -->
 <section class="view" data-v="studio">
  <div class="wrap"><div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="nav_studio">Studio</span></span></h1><div class="sub fade"><span class="mono" data-t="via">Via Tortona 31, Milano</span><p data-t="studio_lead"></p></div></div>
- <div class="fr wide fade"><img src="img/studio.jpg" decoding="async" alt="The Vela studio: a long walnut table of models under arched louvred windows"></div>
+ <div class="fr wide fade"><img src="img/studio-materials.jpg" decoding="async" alt="The Vela materials library: samples of stone, walnut and plaster on the studio shelves"></div>
  <div class="story"><p class="q fade" data-t="story_q"></p><div class="tx fade" id="story"></div></div>
  <h2 class="fade" style="font-size:clamp(52px,7.4vw,120px);margin-bottom:clamp(50px,6vw,80px)"><span data-t="team_a">The</span> <em data-t="team_b">people</em></h2>
  <div class="team fade" id="team"></div></div>
@@ -489,7 +498,7 @@ fieldset{border:0;min-width:0;padding:0;margin:0 0 40px}legend{padding:0;margin-
  <a class="next" id="pNext"><img id="pNextImg" alt=""><div class="in"><span class="mono" data-t="next">Next project</span><h2 id="pNextName"></h2></div></a>
 </section>
 
-<section class="fin" id="fin" data-ch="contact"><div class="bgi"><img src="img/villa-night.jpg" alt="" loading="lazy"></div><div class="in"><span class="mono fade" data-t="fin_eb"></span><h2 class="fade"><span data-t="fin_a">Let's design</span><br><span data-t="fin_b">your</span> <em data-t="fin_c">light</em></h2><a class="pill fade" href="#/contact"><span data-t="start">Start a project</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></section>
+<section class="fin" id="fin" data-ch="contact"><div class="bgi"><img src="img/finale.jpg" alt="" loading="lazy"></div><div class="in"><span class="mono fade" data-t="fin_eb"></span><h2 class="fade"><span data-t="fin_a">Let's design</span><br><span data-t="fin_b">your</span> <em data-t="fin_c">light</em></h2><a class="pill fade" href="#/contact"><span data-t="start">Start a project</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></section>
 </main>
 
 <footer><div class="wrap">
@@ -550,6 +559,7 @@ const MATS=[
  {img:'img/negozio-detail.jpg',c:'M-04',t:{en:'Brass',it:'Ottone'},p:{en:'Brushed by hand for handles, edges and the thin lines between materials.',it:'Spazzolato a mano per maniglie, bordi e le linee sottili tra i materiali.'}},
  {img:'img/atelier-detail.jpg',c:'M-05',t:{en:'Lime plaster',it:'Intonaco di calce'},p:{en:'Laid on old brick, so the walls still breathe.',it:'Steso su mattoni antichi, perché i muri respirino ancora.'}},
  {img:'img/studio-materials.jpg',c:'M-06',t:{en:'The board',it:'La tavola'},p:{en:'Every client takes home a tray of the real samples before we build.',it:'Ogni cliente porta a casa una tavola con i campioni veri, prima di costruire.'}}];
+const SVC_IMG=['img/villa-aerial.jpg','img/casa-bedroom.jpg','img/material-walnut.jpg'];
 const STEP_IMG=['img/studio-models.jpg','img/studio-sketch.jpg','img/loft-navigli-before.jpg','img/loft-navigli.jpg'];
 const CH=['vela','idea','works','method','materials','studio','contact'];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -577,9 +587,9 @@ function render(){
  /* materials */
  $('#mg').innerHTML=MATS.map(m=>`<div class="card"><div class="fr"><img src="${m.img}" alt="${m.t[L]}" loading="lazy"></div><div class="row"><h4>${m.t[L]}</h4><span class="mono">${m.c}</span></div><p>${m.p[L]}</p></div>`).join('');
  /* inner pages */
- $('#svcRows').innerHTML=SVC[L].map((s,i)=>`<div class="r fade"><span class="mono">${two(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}<small>${s[2].join(' · ')}</small></p></div>`).join('');
+ $('#svcRows').innerHTML=SVC[L].map((s,i)=>`<div class="r fade"><span class="mono">${two(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}<small>${s[2].join(' · ')}</small></p><div class="fr sv"><img src="${SVC_IMG[i]}" alt="" loading="lazy"></div></div>`).join('');
  $('#wg').innerHTML=PROJECTS.map((p,i)=>`<article class="wi fade" data-p="${p.id}" data-type="${p.type}" tabindex="0" role="link" aria-label="${p.name}"><div class="fr"><img src="${p.img}" alt="${p.name}, ${p.place[L]}" loading="lazy"></div><h3>${p.name}</h3><div class="sm"><span>${t(p.type)} · ${p.place[L]}</span><span>${p.year}</span></div></article>`).join('');
- $('#steps').innerHTML=STEPS[L].map((s,i)=>`<div class="fade"><span class="mono">${['I','II','III','IV'][i]}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('');
+ $('#steps').innerHTML=STEPS[L].map((s,i)=>`<div class="fade"><div class="fr st"><img src="${STEP_IMG[i]}" alt="" loading="lazy"></div><span class="mono">${['I','II','III','IV'][i]}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('');
  $('#team').innerHTML=TEAM.map(m=>`<div><h4>${m[0]}</h4><span class="sm">${m[1][L]}</span></div>`).join('');
  $('#story').innerHTML=STORY[L].map(p=>`<p>${p}</p>`).join('');
  filter(curF);bind();if(curP)fillP(curP);
@@ -628,7 +638,7 @@ addEventListener('scroll',hdrState,{passive:true});
 let lenis=null;if(fine&&!RM&&window.Lenis){lenis=new Lenis({lerp:.1,wheelMultiplier:1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0)}
 
 /* scroll scenes: calm fades, the drawing draws itself, the rail fills. No image zoom anywhere. */
-function scenes(){ScrollTrigger.getAll().forEach(s=>s.kill());const V='.view.on ';
+function scenes(){ScrollTrigger.getAll().forEach(s=>s.kill(true));const V='.view.on ';
  if(RM){$$('.fade').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('#dwg [pathLength]').forEach(p=>p.style.strokeDashoffset=0);return}
  $$(V+'.fade,#fin .fade').forEach(el=>{gsap.fromTo(el,{opacity:0,y:22},{opacity:1,y:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
  if(view==='home'){
@@ -637,7 +647,7 @@ function scenes(){ScrollTrigger.getAll().forEach(s=>s.kill());const V='.view.on 
   gsap.fromTo('#dwg .lbl',{opacity:0},{opacity:1,stagger:.1,scrollTrigger:{trigger:'#dwg',start:'top 55%',once:true}});
   gsap.fromTo('#rail i',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#mt',start:'top 85%',end:'bottom 70%',scrub:true}});
   if(fine)gsap.to('#heroIn,#heroLow',{opacity:0,y:-40,ease:'none',scrollTrigger:{trigger:'#hero',start:'10% top',end:'60% top',scrub:true}});
-  const tr=$('#mg');const hz=fine&&innerWidth>560;if(tr&&!hz){let nd=0;ScrollTrigger.create({trigger:'#mats',start:'top 60%',onEnter:()=>{if(nd++)return;setTimeout(()=>{if(tr.scrollLeft>4)return;tr.style.scrollSnapType='none';tr.scrollTo({left:90,behavior:'smooth'});setTimeout(()=>{tr.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{tr.style.scrollSnapType=''},700)},750)},300)}})}if(hz&&tr){const dist=()=>Math.max(0,tr.getBoundingClientRect().left-gsap.getProperty(tr,'x')+tr.scrollWidth-innerWidth+48);gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#mats',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}})}
+  const tr=$('#mg');const hz=fine&&innerWidth>560;if(tr&&!hz){let nd=0;ScrollTrigger.create({trigger:'#mats',start:'top 60%',onEnter:()=>{if(nd++)return;setTimeout(()=>{if(tr.scrollLeft>4)return;tr.style.scrollSnapType='none';tr.scrollTo({left:90,behavior:'smooth'});setTimeout(()=>{tr.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{tr.style.scrollSnapType=''},700)},750)},300)}})}if(hz&&tr){const dist=()=>Math.max(0,tr.getBoundingClientRect().left-gsap.getProperty(tr,'x')+tr.scrollWidth-innerWidth+48);gsap.set(tr,{x:0});gsap.fromTo(tr,{x:0},{x:()=>-dist(),ease:'none',immediateRender:false,scrollTrigger:{id:'mats',anticipatePin:1,trigger:'#mats',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}})}
   else $$('#mg .card').forEach(c=>gsap.fromTo(c,{opacity:0,y:24},{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%',once:true}}));
   if(fine)gsap.fromTo('#heroDim',{opacity:0},{opacity:.75,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
  }
@@ -660,7 +670,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'');let v=h.split('/')[0]
  if(!['home','work','services','studio','contact','project'].includes(v))v='home';
  view=v;$$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  $$('#drawer nav a').forEach(a=>{const on=a.getAttribute('href')===('#/'+(v==='home'?'':v));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- $('#fin').style.display=(v==='contact')?'none':'';
+ $('#fin').style.display=(v==='contact')?'none':'';document.body.dataset.view=v;
  if(v==='project'){curP=pid;fillP(pid)}else curP=null;
  lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
  ly=0;hdr.classList.remove('hide');hdrState();
@@ -672,10 +682,10 @@ addEventListener('hashchange',route);
 try{history.scrollRestoration='manual'}catch(e){}
 render();route();
 const pre=$('#pre');
-function warm(){const u=new Set();$$('img').forEach(i=>{if(i.loading==='lazy')i.loading='eager';i.decoding='async'});const add=x=>x&&u.add(x);PROJECTS.forEach(p=>{add(p.img);add(p.after);add(p.before);(p.gallery||[]).forEach(add)});(typeof STEP_IMG!=='undefined'?STEP_IMG:[]).forEach(add);(typeof MATS!=='undefined'?MATS:[]).forEach(m=>add(m.img));['img/studio.jpg','img/studio-sketch.jpg'].forEach(add);let q=[...u];const next=()=>{const s=q.splice(0,4);if(!s.length)return;let n=s.length;s.forEach(src=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{if(--n===0)(window.requestIdleCallback||setTimeout)(next)};im.src=src})};next()}
+function warm(){const u=new Set();$$('img').forEach(i=>{if(i.loading==='lazy')i.loading='eager';i.decoding='async'});const add=x=>x&&u.add(x);PROJECTS.forEach(p=>{add(p.img);add(p.after);add(p.before);(p.gallery||[]).forEach(add)});(typeof STEP_IMG!=='undefined'?STEP_IMG:[]).forEach(add);(typeof MATS!=='undefined'?MATS:[]).forEach(m=>add(m.img));['img/studio.jpg','img/studio-sketch.jpg','img/studio-materials.jpg','img/finale.jpg'].forEach(add);SVC_IMG.forEach(add);let q=[...u];const next=()=>{const s=q.splice(0,4);if(!s.length)return;let n=s.length;s.forEach(src=>{const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{if(--n===0)(window.requestIdleCallback||setTimeout)(next)};im.src=src})};next()}
 function boot(){booted=true;document.body.classList.remove('lock');enter();scenes();setTimeout(warm,600)}
 if(RM){pre.remove();boot()}else{requestAnimationFrame(()=>pre.classList.add('go'));setTimeout(()=>{pre.classList.add('done');boot();setTimeout(()=>pre.remove(),1300)},1750)}
-addEventListener('load',()=>ScrollTrigger.refresh());
+addEventListener('load',()=>ScrollTrigger.refresh());let rfT;document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&booted){clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),200)}},true);addEventListener('resize',()=>{clearTimeout(rfT);rfT=setTimeout(()=>ScrollTrigger.refresh(),250)});
 </script>
 </body>
 </html>
