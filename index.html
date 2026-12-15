@@ -631,7 +631,7 @@ const hdr=$('#hdr');let ly=0;
 const onLightAt=y=>$$('.view.on .light,.view.on .pietra').some(l=>{const r=l.getBoundingClientRect();return r.top<y&&r.bottom>y});
 function hdrState(){const y=scrollY;const top=y<8;hdr.classList.toggle('solid',!top);
  hdr.classList.remove('on-light');
- hdr.classList.toggle('hide',y>ly&&y>150&&!dr.classList.contains('open'));ly=y}
+ hdr.classList.toggle('hide',y>ly&&y>30&&!dr.classList.contains('open'));ly=y}
 addEventListener('scroll',hdrState,{passive:true});
 
 /* smooth scroll on mouse */
