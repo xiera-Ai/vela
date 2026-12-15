@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vela Studio</title>
+<meta name="claude:search" content="Website for Vela Studio, an architecture and interiors studio in Milan. Night-dark site in warm stone and walnut tones: a travertine pavilion on Lake Como whose glowing louvres draw the Vela logo, a project index with large names, line drawings, a materials chapter, project pages with galleries and a before-and-after slider, and a project enquiry form. English and Italian.">
+<meta name="description" content="Vela Studio designs homes, workplaces and shops in Milan and on Lake Como, around one thing: how daylight moves through a room.">
+<meta name="theme-color" content="#121110">
+<meta property="og:title" content="Vela Studio, architecture and interiors in Milan">
+<meta property="og:description" content="Homes, workplaces and shops in Milan and on Lake Como, designed around daylight.">
+<meta property="og:image" content="https://xiera-ai.github.io/vela/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://xiera-ai.github.io/vela/">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" as="image" href="img/hero.jpg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&family=Cormorant+Garamond:wght@500;600&family=Unbounded:wght@300&family=Geist+Mono:wght@400&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+--nero:#121110;--nero2:#2B2926;--grafite:#2B2926;
+--tv:#ECE7DE;--tv2:#B5AEA3;--tv3:rgba(181,174,163,.62);--line:#2B2926;
+--pietra:#B5AEA3;--noce:#5C4734;--ot:#A88A5A;--ot2:#A88A5A;
+--lt:#ECE7DE;--lt2:#B5AEA3;--ltink:#121110;--ltmute:#5C4734;--ltline:rgba(18,17,16,.16);
+--sans:'Inter Tight',system-ui,sans-serif;--it:'Cormorant Garamond',Garamond,serif;--mono:'Geist Mono',ui-monospace,monospace;
+--ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--g:clamp(20px,4.2vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nero);color:var(--tv);font:300 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ot2);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--tv);color:var(--nero);padding:10px 16px}.skip:focus{left:8px}
+.wrap{padding:0 var(--g)}
+h1,h2,h3,h4{font-weight:200;margin:0;letter-spacing:-.045em;line-height:.95}
+em,.it{font-family:var(--it);font-style:normal;font-weight:500;letter-spacing:-.01em;color:var(--ot2);font-size:1.1em;line-height:.9}
+p{margin:0 0 1em}
+.mono{font:400 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tv3)}
+.sm{font-size:14px;color:var(--tv2)}
+.mute{color:var(--tv2)}
+.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.line>span{display:block}
+.ks{display:inline-block;width:7px;height:7px;background:var(--ot);flex:none}
+.lnk{display:inline-flex;align-items:center;gap:12px;font:400 15px/1 var(--sans);padding:12px 0;position:relative;white-space:nowrap}
+.lnk::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor;opacity:.4;transform-origin:left;transition:opacity .4s}
+.lnk:hover::after{opacity:1}
+.lnk svg{width:16px;height:16px;transition:transform .6s var(--ease)}.lnk:hover svg{transform:translateX(4px)}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;height:58px;padding:0 32px;border-radius:999px;border:1px solid rgba(236,231,222,.3);font:400 15px/1 var(--sans);transition:background .5s var(--ease),color .5s,border-color .5s}
+.pill:hover{background:var(--tv);color:var(--nero);border-color:var(--tv)}
+.pill svg{width:16px;height:16px}
+.light .pill{border-color:var(--ltline)}.light .pill:hover{background:var(--ltink);color:var(--lt);border-color:var(--ltink)}
+
+/* preloader: the mark builds louvre by louvre, the keystone lights in brass, then five louvres open onto the site */
+#pre{position:fixed;inset:0;z-index:250;display:flex;align-items:center;justify-content:center;color:var(--tv);pointer-events:auto}
+#pre .sl{position:absolute;inset:0;display:flex;flex-direction:column}
+#pre .sl i{flex:1;display:block;background:var(--nero);margin-bottom:-1px;transform-origin:top}
+#pre.done .sl i{transform:scaleY(0);transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#pre.done .sl i:nth-child(2){transition-delay:.06s}#pre.done .sl i:nth-child(3){transition-delay:.12s}#pre.done .sl i:nth-child(4){transition-delay:.18s}#pre.done .sl i:nth-child(5){transition-delay:.24s}
+#pre .lk{position:relative;display:flex;align-items:center;gap:22px}
+#pre svg{width:46px;height:46px;overflow:visible}
+#pre .wm{font:300 22px/1 'Unbounded',var(--sans);letter-spacing:.5em;margin-right:-.5em;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.65,0,.35,1) .55s}
+#pre.go .wm{clip-path:inset(0 0 0 0)}
+#pre rect{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+#pre.go rect{animation:bar .55s var(--ease) forwards}
+#pre rect:last-child{transform:scale(0)}
+#pre.go rect:last-child{animation:bar .6s var(--ease) forwards}
+@keyframes bar{to{transform:none}}
+#pre.done .lk{opacity:0;transition:opacity .35s ease}
+@media(max-width:760px){#pre svg{width:36px;height:36px}#pre .wm{font-size:17px}#pre .lk{gap:16px}}
+
+/* page transition: five louvres close and open */
+#lv{position:fixed;inset:0;z-index:240;pointer-events:none;display:flex;flex-direction:column}
+#lv i{flex:1;background:var(--nero2);transform:scaleY(0);transform-origin:top;display:block}
+
+/* header */
+#hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);color:var(--tv);transition:transform .7s var(--ease),color .5s}
+#hdr::before{content:"";position:absolute;inset:0;background:var(--nero);opacity:0;transition:opacity .5s;z-index:-1}
+#hdr.solid::before{opacity:.96}
+#hdr.hide{transform:translateY(-100%)}
+#hdr.on-light{color:var(--ltink)}#hdr.on-light::before{background:var(--lt)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:22px;height:22px}
+.brand span{font:300 17px/1 'Unbounded',var(--sans);letter-spacing:.42em;margin-right:-.42em}
+.hr{display:flex;align-items:center;gap:28px;font-size:14px}
+.lang{display:flex;align-items:center;gap:2px;font:400 11px/1 var(--mono);letter-spacing:.12em}
+.lang button{padding:14px 5px;opacity:.4;transition:opacity .3s}.lang button[aria-pressed=true]{opacity:1}
+.lang span{opacity:.3}
+.dots{width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:5px;margin-right:-12px;border-radius:50%;transition:background .4s}
+.dots i{width:4px;height:4px;border-radius:50%;background:currentColor;transition:transform .5s var(--ease)}
+.dots:hover i:nth-child(1){transform:translateX(-3px)}.dots:hover i:nth-child(3){transform:translateX(3px)}
+@media(max-width:760px){#hdr{height:74px}.hr .lnk{display:none}.brand span{font-size:14px}.hr{gap:14px}}
+
+
+
+/* drawer: from the right */
+#drawer{position:fixed;inset:0;z-index:120;visibility:hidden;transition:visibility 0s 1s}
+#drawer.open{visibility:visible;transition:none}
+#drawer .sh{position:absolute;inset:0;background:rgba(10,9,8,.28);opacity:0;transition:opacity .6s}
+#drawer.open .sh{opacity:1}
+#drawer .pan{position:absolute;top:12px;right:12px;bottom:12px;width:min(380px,calc(100% - 24px));background:rgba(43,41,38,.66);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);border:1px solid rgba(236,231,222,.1);border-radius:6px;display:flex;flex-direction:column;padding:14px 28px 28px;opacity:0;transform:translateX(24px);transition:opacity .5s var(--ease),transform .7s var(--ease)}
+#drawer.open .pan{opacity:1;transform:none}
+#drawer .top{display:flex;align-items:center;justify-content:space-between;height:48px}
+.x{width:48px;height:48px;position:relative;margin-right:-12px}
+.x::before,.x::after{content:"";position:absolute;left:11px;top:23px;width:26px;height:1px;background:currentColor;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+#drawer nav{margin:auto 0;display:flex;flex-direction:column}
+#drawer nav a{display:flex;align-items:baseline;gap:16px;overflow:hidden;padding:7px 0;border-bottom:1px solid rgba(236,231,222,.08)}
+#drawer nav a .mono{width:2.4em}
+#drawer nav a b{display:block;font:300 28px/1.2 var(--sans);letter-spacing:-.03em;transform:translateY(105%);transition:transform .8s var(--ease),color .4s}
+#drawer.open nav a b{transform:none}
+#drawer.open nav a:nth-child(1) b{transition-delay:.3s}#drawer.open nav a:nth-child(2) b{transition-delay:.36s}#drawer.open nav a:nth-child(3) b{transition-delay:.42s}#drawer.open nav a:nth-child(4) b{transition-delay:.48s}#drawer.open nav a:nth-child(5) b{transition-delay:.54s}
+#drawer nav:hover a b{color:var(--tv3)}#drawer nav a:hover b,#drawer nav a:focus-visible b{color:var(--tv)}
+#drawer nav a[aria-current=page] .mono{color:var(--ot2)}
+#drawer .foot{display:flex;gap:28px;font-size:13px;color:var(--tv2);opacity:0;transition:opacity .8s .6s;flex-wrap:wrap}
+#drawer.open .foot{opacity:1}
+#drawer .foot b{display:block;font-weight:400;color:var(--tv);margin-bottom:4px}
+
+main{min-height:100vh}
+.view{display:none}.view.on{display:block}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#141210}
+.hero .media{position:absolute;inset:0;opacity:0}
+.hero .media img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.6) 0%,rgba(18,17,16,.25) 30%,rgba(18,17,16,0) 45%,rgba(18,17,16,0) 72%,rgba(18,17,16,.75) 92%,var(--nero) 100%);pointer-events:none}
+.hero .dim{position:absolute;inset:0;background:var(--nero);opacity:0;pointer-events:none}
+.hero .in{position:absolute;z-index:2;left:var(--g);right:var(--g);top:max(128px,17vh);text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero .low{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(64px,8.5vh,92px);text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,108px);line-height:.94;letter-spacing:-.055em}
+.hero h1 em{padding-right:.03em}
+.hero p{max-width:30em;margin:0;color:var(--tv2);font-size:16px}
+.hero .cta{display:flex;gap:30px;margin-top:22px}
+.hero .bar{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:26px;display:flex;justify-content:space-between;gap:20px}
+.hero .bar .c{display:flex;align-items:center;gap:10px}
+@media(max-width:760px){.hero .in{top:110px}.hero .low{bottom:64px}.hero .bar .r{display:none}.hero .bar{justify-content:center}.hero .cta{gap:22px}}
+
+/* 02 idea: statement + line drawing */
+.idea{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(40px,6vw,110px);align-items:center;padding-block:clamp(96px,13vw,185px)}
+.idea p.st{font-size:clamp(30px,3.7vw,60px);line-height:1.1;letter-spacing:-.04em;font-weight:200;margin:0}
+.idea p.st .w{color:var(--tv3);transition:color .4s}.idea p.st .w.lit{color:var(--tv)}
+.idea .foot{display:flex;gap:36px;align-items:center;margin-top:clamp(44px,5vw,70px);flex-wrap:wrap}
+.dwg{color:var(--pietra)}
+.dwg svg{width:100%;height:auto;overflow:visible}
+.dwg .s{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
+.dwg .h{stroke-opacity:.45}
+.dwg .o{stroke:var(--ot2)}
+.dwg text{font:400 10px var(--mono);letter-spacing:.12em;fill:var(--tv3)}
+.dwg figcaption{display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.idea{grid-template-columns:1fr}.dwg{max-width:420px}}
+
+/* 03 works: project index */
+.works{padding-bottom:clamp(92px,11.5vw,165px)}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:clamp(40px,5vw,72px)}
+.sec-hd h2{font-size:clamp(52px,7.4vw,120px)}
+.wx{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,90px);align-items:start}
+.wl{border-top:1px solid var(--line)}
+.wr{display:grid;grid-template-columns:3.2em 1fr auto;align-items:baseline;gap:16px;padding:clamp(20px,2.2vw,30px) 0;border-bottom:1px solid var(--line);cursor:pointer;transition:opacity .5s}
+.wr h3{font-size:clamp(34px,4.3vw,70px);letter-spacing:-.05em;transition:transform .7s var(--ease)}
+.wr .meta{text-align:right;font-size:14px;color:var(--tv2);line-height:1.6}
+.wl:hover .wr{opacity:.38}.wl:hover .wr:hover,.wr:focus-visible{opacity:1}
+.wr:hover h3{transform:translateX(12px)}
+.wr .thumb{display:none}
+.wv{position:sticky;top:120px}
+.wv .fr{aspect-ratio:4/5;border-radius:2px}
+.wv .fr img{opacity:0;transition:opacity .8s var(--ease)}
+.wv .fr img.on{opacity:1}
+.wv .cap{display:flex;justify-content:space-between;margin-top:16px}
+@media(max-width:900px){.wx{grid-template-columns:1fr}.wv{display:none}.wr{grid-template-columns:1fr auto}.wr .mono{display:none}.wr .thumb{display:block;grid-column:1/-1;aspect-ratio:4/3;margin-bottom:14px}.wl:hover .wr{opacity:1}}
+.fr{position:relative;display:block;overflow:hidden;background:var(--nero2)}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 04 method: line to light */
+.method{padding-bottom:clamp(92px,11.5vw,165px)}
+.rail{position:relative;height:1px;background:var(--line);margin:0 0 46px}
+.rail i{position:absolute;inset:0;background:var(--ot);transform-origin:left;transform:scaleX(0)}
+.rail .ks{position:absolute;top:-3px;width:7px;height:7px}
+.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,32px)}
+.mt .fr{aspect-ratio:4/3;border-radius:2px;margin-bottom:24px}
+.mt h4{font-size:clamp(30px,2.6vw,42px);margin:12px 0 12px}
+.mt p{color:var(--tv2);font-size:15px;max-width:22em}
+@media(max-width:900px){.mt{grid-template-columns:1fr 1fr;row-gap:56px}.rail{display:none}}
+@media(max-width:560px){.mt{grid-template-columns:1fr}}
+
+/* 05 materials: travertine chapter */
+.light{background:var(--lt);color:var(--ltink)}
+.light .mute,.light .sm{color:var(--ltmute)}
+.light .mono{color:rgba(18,17,16,.45)}
+.light em{color:#A88A5A}
+.pietra{background:#B5AEA3;color:#121110}
+.pietra .sm,.pietra .mt p,.pietra .mute{color:#2B2926}
+.pietra .mono{color:rgba(18,17,16,.55)}
+.pietra em{color:#5C4734}
+.pietra .rail{background:rgba(18,17,16,.18)}.pietra .rail i{background:#121110}
+.pietra .fr{background:#ECE7DE}
+.pietra .method{padding-top:clamp(86px,10vw,150px)}
+.noce{background:#5C4734;color:#ECE7DE}
+.noce em{color:#ECE7DE}
+.noce .mono{color:rgba(236,231,222,.6)}
+.noce .studio .cols p{color:rgba(236,231,222,.82)}
+.noce .fr{background:#2B2926}
+.noce .lnk{color:#ECE7DE}
+.light .lnk{color:var(--ltink)}
+.mats{padding-block:clamp(86px,10vw,150px);overflow:hidden}
+.mats .track{display:flex;gap:clamp(16px,2vw,28px);width:max-content;padding-right:var(--g)}
+.mats .card{width:clamp(260px,25vw,380px);flex:none}
+@media(max-width:860px){.mats .card{width:min(76vw,340px)}}
+@media(pointer:coarse),(max-width:560px){.mats .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}.mats .track::-webkit-scrollbar{display:none}.mats .card{width:76vw;scroll-snap-align:start}}
+.mats .lead{max-width:26em;margin:0;color:var(--ltmute)}
+.mg{}
+.mg .fr{aspect-ratio:4/5;background:var(--lt2);border-radius:2px}
+.mg .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-bottom:12px;border-bottom:1px solid var(--ltline)}
+.mg h4{font-size:30px;letter-spacing:-.035em;font-weight:300}
+.mg p{font-size:15px;color:var(--ltmute);margin-top:12px;max-width:24em}
+
+
+/* 06 studio */
+.studio{padding-block:clamp(92px,11.5vw,165px)}
+.studio .fr.wide{aspect-ratio:21/9;border-radius:2px}
+.studio .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);margin-top:clamp(44px,5vw,70px)}
+.studio h2{font-size:clamp(52px,7vw,116px)}
+.studio .cols p{color:var(--tv2);font-size:18px;max-width:28em}
+@media(max-width:860px){.studio .cols{grid-template-columns:1fr}.studio .fr.wide{aspect-ratio:4/3}}
+
+/* finale */
+.fin{position:relative;min-height:max(100svh,760px);display:flex;align-items:flex-start;justify-content:center;text-align:center;overflow:hidden}
+.fin .bgi{position:absolute;inset:0}
+.fin .bgi{top:50%}
+.fin .bgi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:saturate(.5) sepia(.2) brightness(.78)}
+.fin::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(180deg,var(--nero) 0%,rgba(18,17,16,0) 22%,rgba(18,17,16,0) 75%,var(--nero) 100%);pointer-events:none}
+.fin .in{position:relative;z-index:2;padding:clamp(90px,12vh,140px) var(--g) 0}
+.fin h2{font-size:clamp(46px,6vw,100px);line-height:.92;margin:20px 0 36px}
+
+/* footer */
+footer{background:var(--nero)}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding:clamp(60px,7vw,100px) 0 clamp(56px,6vw,84px);font-size:15px;border-top:1px solid var(--line)}
+.ft .mono{display:block;margin-bottom:16px}
+.ft a{display:block;padding:4px 0;color:var(--tv2);transition:color .3s}.ft a:hover{color:var(--tv)}
+.ft p{color:var(--tv2);max-width:22em;font-size:18px;line-height:1.5}
+.lockup{padding-bottom:clamp(20px,3vw,40px);color:var(--tv)}
+.lockup svg{width:100%;height:auto}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:24px 0 30px;font-size:13px;color:var(--tv3)}
+@media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}}
+.credit{display:inline-flex;align-items:center;gap:8px;color:var(--tv2);font-size:13px}
+.credit strong{display:inline-flex;align-items:center;font:600 14px/1 'Sora',var(--sans);color:var(--tv);letter-spacing:-.01em}
+.credit .xm{width:13px;height:13px;margin-right:1px;transition:transform .6s var(--ease)}
+.credit:hover .xm{transform:rotate(90deg)}
+
+/* inner pages */
+.pt{padding:clamp(120px,13vw,170px) 0 clamp(60px,7vw,100px)}
+.back{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:var(--tv2);padding:12px 0;margin-bottom:clamp(30px,4vw,56px);transition:color .3s}
+.back:hover{color:var(--tv)}.back svg{width:16px;height:16px;transition:transform .5s var(--ease)}.back:hover svg{transform:translateX(-4px)}
+.pt h1{font-size:clamp(72px,12vw,200px);line-height:.88;letter-spacing:-.06em}
+.pt .sub{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(30px,4vw,52px);padding-top:22px;border-top:1px solid var(--line)}
+.pt .sub p{font-size:clamp(18px,1.5vw,21px);color:var(--tv2);max-width:30em;margin:0}
+@media(max-width:760px){.pt .sub{grid-template-columns:1fr}}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:56px}
+.filters button{height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--tv2);transition:all .4s}
+.filters button:hover{color:var(--tv);border-color:var(--tv3)}
+.filters button[aria-pressed=true]{background:var(--tv);color:var(--nero);border-color:var(--tv)}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px clamp(14px,1.6vw,24px);padding-bottom:clamp(92px,11.5vw,160px)}
+.wg .wi{cursor:pointer}.wg .wi.out{display:none}
+.wg .fr{aspect-ratio:4/5;border-radius:2px}
+.wg .fr img{transition:opacity .6s}
+.wg .wi:hover .fr img{opacity:.82}
+.wg h3{font-size:clamp(28px,2.6vw,40px);letter-spacing:-.04em;margin:20px 0 6px}
+.wg .sm{display:flex;justify-content:space-between}
+@media(max-width:900px){.wg{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 12px}}
+@media(max-width:520px){.wg{grid-template-columns:1fr}}
+.svc{border-top:1px solid var(--ltline)}
+.svc .r{display:grid;grid-template-columns:3.2em 1.1fr 1fr;gap:24px;align-items:baseline;padding:36px 0;border-bottom:1px solid var(--ltline)}
+.svc .r h3{font-size:clamp(38px,4.6vw,74px)}
+.svc .r p{margin:0;color:var(--ltmute);max-width:28em;font-size:16px}
+.svc .r small{display:block;margin-top:10px;font:400 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(18,17,16,.5)}
+@media(max-width:860px){.svc .r{grid-template-columns:1fr}.svc .r .mono{display:none}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.steps>div{padding:36px 28px 0 0}.steps>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.steps h4{font-size:42px;margin:16px 0 14px}
+.steps p{color:var(--tv2);font-size:16px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.steps>div{padding:30px 16px 24px 0!important;border-left:0!important}}
+.wide{aspect-ratio:21/9;border-radius:2px}
+@media(max-width:760px){.wide{aspect-ratio:4/3}}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(80px,10vw,150px) 0}
+.story .q{font-size:clamp(32px,3.5vw,54px);line-height:1.08;letter-spacing:-.04em;font-weight:200}
+.story .tx p{color:var(--tv2);font-size:18px;max-width:30em}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:40px}}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:clamp(80px,10vw,150px)}
+.team>div{padding:30px 24px 30px 0;border-bottom:1px solid var(--line)}
+.team h4{font-size:32px;letter-spacing:-.04em;margin-bottom:8px}
+@media(max-width:760px){.team{grid-template-columns:1fr 1fr}.team h4{font-size:22px}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(40px,6vw,100px);padding-bottom:clamp(80px,10vw,150px)}
+.ct .info>div{padding:22px 0;border-top:1px solid var(--line)}
+.ct .info .mono{display:block;margin-bottom:8px}
+.ct .info span:last-child{font-size:22px;letter-spacing:-.02em}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+fieldset{border:0;min-width:0;padding:0;margin:0 0 40px}legend{padding:0;margin-bottom:16px;font-size:14px;color:var(--tv2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);font-size:15px;transition:all .35s}
+.chips label:hover span{border-color:var(--tv3)}
+.chips input:checked+span{background:var(--tv);color:var(--nero);border-color:var(--tv)}
+.chips input:focus-visible+span{outline:1px solid var(--ot2);outline-offset:3px}
+.fld{display:block;margin-bottom:32px}
+.fld>span:first-child{font-size:14px;color:var(--tv2)}
+.fld input,.fld textarea{display:block;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;font:300 22px/1.4 var(--sans);color:var(--tv);border-radius:0;-webkit-appearance:none;appearance:none;transition:border-color .3s}
+.fld input:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--tv)}
+.fld textarea{min-height:110px;resize:vertical}
+.err{display:block;color:#A88A5A;font-size:14px;margin-top:6px}.err:empty{display:none}
+.sentbox{display:none}form.sent>*{display:none}form.sent .sentbox{display:block}
+.sentbox h3{font-size:clamp(60px,8vw,120px);margin-bottom:24px}
+
+/* project page */
+#proj .ph{position:relative;height:100svh;min-height:600px;overflow:hidden}
+#proj .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#proj .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,17,16,.5),rgba(18,17,16,0) 28%,rgba(18,17,16,.15) 55%,rgba(18,17,16,.9) 92%,var(--nero))}
+#proj .ph .in{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(34px,6vh,60px)}
+#proj .ph .back{color:var(--tv)}
+#proj h1{font-size:clamp(66px,11vw,184px);line-height:.88;letter-spacing:-.06em}
+#proj .ph .row{display:flex;gap:40px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+#proj .body{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(80px,10vw,150px) 0}
+#proj .lead{font-size:clamp(32px,3.5vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:200}
+#proj .tx{color:var(--tv2);font-size:18px;max-width:30em}
+#proj dl{margin:40px 0 0;border-top:1px solid var(--line);max-width:30em}
+#proj dl div{display:grid;grid-template-columns:8em 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+#proj dt{font:400 11px/1.9 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tv3)}#proj dd{margin:0}
+@media(max-width:860px){#proj .body{grid-template-columns:1fr;gap:40px}}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px);padding-bottom:16px}
+.pg .fr{aspect-ratio:4/5;border-radius:2px}.pg .fr.w{grid-column:1/-1;aspect-ratio:16/9}
+@media(max-width:760px){.pg{grid-template-columns:1fr}}
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;margin:clamp(60px,7.5vw,105px) 0 0;border-radius:2px}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .before{clip-path:inset(0 50% 0 0)}
+.ba .hand{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--tv)}
+.ba .hand::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;background:var(--tv)}
+.ba .lb{position:absolute;top:18px;padding:7px 12px;background:rgba(18,17,16,.6);color:var(--tv)}.ba .l1{left:18px}.ba .l2{right:18px}
+.next{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;height:72svh;min-height:480px;overflow:hidden;margin-top:clamp(80px,10vw,150px)}
+.next img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.next::after{content:"";position:absolute;inset:0;background:rgba(18,17,16,.6);transition:background .8s var(--ease)}
+.next:hover::after{background:rgba(18,17,16,.42)}
+.next .in{position:relative;z-index:2}
+.next h2{font-size:clamp(60px,9vw,156px);margin-top:16px}
+
+.fade{opacity:0;transform:translateY(22px)}
+
+/* phone: image rows stay side by side and swipe sideways instead of stacking */
+@media(max-width:760px){
+.wl,.mt,.wg,.pg,.steps,.ct .info,.chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:calc(-1*var(--g));margin-right:calc(-1*var(--g));padding-left:var(--g);padding-right:var(--g);scroll-padding-left:var(--g)}
+.wl::-webkit-scrollbar,.mt::-webkit-scrollbar,.wg::-webkit-scrollbar,.pg::-webkit-scrollbar,.steps::-webkit-scrollbar,.ct .info::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.wl{border-top:0;gap:14px}
+.wl .wr{flex:0 0 80vw;scroll-snap-align:start;border-bottom:0;padding:0;align-content:start}
+.wl .wr h3{font-size:30px}
+.mt{gap:14px;row-gap:0}.mt>*{flex:0 0 78vw;scroll-snap-align:start}
+.wg{gap:14px;padding-bottom:110px}.wg>*{flex:0 0 80vw;scroll-snap-align:start}
+.pg{gap:12px}.pg>*{flex:0 0 86vw;scroll-snap-align:start}.pg .fr.w{aspect-ratio:4/5}.ba{aspect-ratio:4/5;margin-top:56px}
+.steps{gap:0;border-top:0}.steps>*{flex:0 0 66vw;scroll-snap-align:start;border-top:1px solid var(--line)}
+.ct .info{gap:28px}.ct .info>div{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
+.ct .info span:last-child{font-size:18px}
+.chips{gap:8px;margin-left:calc(-1*var(--g))}.chips label{flex:0 0 auto;scroll-snap-align:start}.chips span{white-space:nowrap}
+}
+
+/* big images run edge to edge, no side margins */
+.fr.wide,.ba,#pGal>.pg{width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0!important}
+#pGal>.pg{padding-left:0;padding-right:0;gap:4px}
+#pGal>.pg .fr{border-radius:0}
+.studio .fr.wide,.wide{aspect-ratio:16/7}
+@media(max-width:760px){.fr.wide,.studio .fr.wide,.wide{aspect-ratio:4/3}.ba{aspect-ratio:4/5}#pGal>.pg{gap:0;scroll-padding-left:0}#pGal>.pg>*{flex:0 0 100vw}}
+
+/* drawer: a compact card under the menu button, never full height */
+#drawer .pan{bottom:auto;max-height:calc(100svh - 24px);overflow:auto}
+#drawer nav{margin:26px 0 30px}
+@media(max-width:760px){#drawer .pan{width:min(330px,calc(100% - 24px));padding-left:22px;padding-right:22px}#drawer nav a b{font-size:24px}#drawer nav{margin:18px 0 24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}#pre{display:none}.hero .media{opacity:1}}
+</style>
+</head>
+<body class="lock">
+<a class="skip" href="#main">Skip to content</a>
+<div id="pre" aria-hidden="true"><div class="sl"><i></i><i></i><i></i><i></i><i></i></div><div class="lk"><svg viewBox="0 0 100 100"><rect x="0.00" y="4.00" width="100.00" height="4.2" fill="#ECE7DE" style="animation-delay:0.00s"/><rect x="9.10" y="20.60" width="81.80" height="4.2" fill="#ECE7DE" style="animation-delay:0.08s"/><rect x="18.20" y="37.20" width="63.60" height="4.2" fill="#ECE7DE" style="animation-delay:0.16s"/><rect x="27.30" y="53.80" width="45.40" height="4.2" fill="#ECE7DE" style="animation-delay:0.24s"/><rect x="36.40" y="70.40" width="27.20" height="4.2" fill="#ECE7DE" style="animation-delay:0.32s"/><rect x="45.5" y="87" width="9" height="9" fill="#ECE7DE" style="animation-delay:0.45s"/></svg><span class="wm">VELA</span></div></div>
+<div id="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header id="hdr">
+ <a class="brand" href="#/" aria-label="Vela Studio, home"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="0.00" y="4.00" width="100.00" height="4.2" fill="currentColor"/><rect x="9.10" y="20.60" width="81.80" height="4.2" fill="currentColor"/><rect x="18.20" y="37.20" width="63.60" height="4.2" fill="currentColor"/><rect x="27.30" y="53.80" width="45.40" height="4.2" fill="currentColor"/><rect x="36.40" y="70.40" width="27.20" height="4.2" fill="currentColor"/><rect x="45.5" y="87" width="9" height="9" fill="currentColor"/></svg><span>VELA</span></a>
+ <div class="hr"><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><span>/</span><button data-l="it" aria-pressed="false">IT</button></div><a class="lnk" href="#/contact" data-t="start">Start a project</a><button class="dots" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button></div>
+</header>
+
+
+<div id="drawer" aria-hidden="true">
+ <div class="sh" data-close></div>
+ <div class="pan" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="top"><span class="mono">Vela Studio · Milano</span><button class="x" data-close aria-label="Close menu"></button></div>
+  <nav><a href="#/"><span class="mono">01</span><b data-t="nav_home">Home</b></a><a href="#/work"><span class="mono">02</span><b data-t="nav_work">Work</b></a><a href="#/services"><span class="mono">03</span><b data-t="nav_services">Services</b></a><a href="#/studio"><span class="mono">04</span><b data-t="nav_studio">Studio</b></a><a href="#/contact"><span class="mono">05</span><b data-t="nav_contact">Contact</b></a></nav>
+  <div class="foot"><div><b data-t="visit">Visit</b>Via Tortona 31, Milano</div><div><b data-t="write">Write</b>studio@vela.example</div></div>
+ </div>
+</div>
+
+<main id="main">
+<!-- HOME -->
+<section class="view" data-v="home">
+ <div class="hero" id="hero" data-ch="vela">
+  <div class="media" id="heroMedia"><img src="img/hero-poster.jpg?v=6" srcset="img/hero-poster-m.jpg?v=6 810w, img/hero-poster.jpg?v=6 1920w" sizes="100vw" alt="A small travertine pavilion on Lake Como at night; light through its five louvres and square opening draws the Vela mark"><video id="heroVid" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video><script>(function(){var v=document.getElementById("heroVid"),m=matchMedia("(max-width:760px),(orientation:portrait)").matches;v.poster=m?"img/hero-poster-m.jpg?v=6":"img/hero-poster.jpg?v=6";v.src=m?"vid/hero-m.mp4?v=6":"vid/hero.mp4?v=6";v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});})()</script></div>
+  <div class="shade"></div><div class="dim" id="heroDim"></div>
+  <div class="in" id="heroIn">
+   <h1 id="h1"><span class="line"><span data-t="h1a">Quiet spaces</span></span><span class="line"><span><span data-t="h1b">that</span> <em data-t="h1c">last</em></span></span></h1>
+  </div>
+  <div class="low" id="heroLow">
+   <p class="hf" data-t="hero_p">Designed around one thing: how daylight moves through a room.</p>
+   <div class="cta hf"><a class="lnk" href="#/work"><span data-t="see_work">See the work</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a><a class="lnk" href="#/contact"><span data-t="start">Start a project</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div>
+  </div>
+  <div class="bar"><span class="mono c hf"><span class="ks"></span><span data-t="hero_meta">Architecture and interiors · Milano · since 2014</span></span><span class="mono r hf">45°59′N 9°15′E · Lago di Como</span></div>
+ </div>
+
+ <section class="wrap idea" data-ch="idea">
+  <div><span class="mono fade" data-t="ch_idea_l">02 — The idea</span><p class="st" id="stmt" data-t="statement" style="margin-top:28px"></p><div class="foot"><a class="lnk" href="#/studio"><span data-t="meet">Meet the studio</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></div>
+  <figure class="dwg" id="dwg" style="margin:0"><svg viewBox="0 0 400 370" role="img" aria-label="Line drawing of the pavilion front: five louvres, each shorter than the one above, and a square opening"><line class="s h" x1="200" y1="14" x2="200" y2="356" stroke-dasharray="3 5"/><rect class="s" x="80" y="60" width="240" height="240" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="106.0" y="92" width="188" height="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="124.5" y="114" width="151" height="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="143.0" y="136" width="114" height="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="161.5" y="158" width="77" height="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="180.0" y="180" width="40" height="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s o" x="182" y="214" width="36" height="36" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><rect class="s" x="40" y="300" width="320" height="14" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="s" d="M0 322H400" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="s h" d="M30 332H120M170 332H260M300 332H380M60 342H140M220 342H330" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="s h" d="M80 40V30M320 40V30M80 35H320" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="s h" d="M340 60H350M340 300H350M345 60V300" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><text class="lbl" x="200" y="24" text-anchor="middle">6.00</text><text class="lbl" x="362" y="184" transform="rotate(90 362 184)" text-anchor="middle">6.00</text><text class="lbl" x="0" y="314">±0.00 LAGO</text><text class="lbl" x="400" y="362" text-anchor="end">TRAVERTINO · OTTONE</text></svg><figcaption><span class="mono" data-t="fig1">Fig. 01 · Pavilion, front elevation</span><span class="mono">1:50</span></figcaption></figure>
+ </section>
+
+ <section class="wrap works" data-ch="works">
+  <div class="sec-hd"><h2 class="fade"><span data-t="sel_a">Selected</span> <em data-t="sel_b">works</em></h2><span class="mono fade" data-t="w_count">Five projects, 2023 – 2025</span></div>
+  <div class="wx"><div class="wl" id="wl"></div><div class="wv" id="wv"><div class="fr" id="wvf"></div><div class="cap"><span class="mono" id="wvc"></span><a class="lnk" href="#/work"><span data-t="all_work">All projects</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></div></div>
+ </section>
+
+ <div class="pietra"><section class="wrap method" data-ch="method">
+  <div class="sec-hd"><h2 class="fade"><span data-t="how_a">From line to</span> <em data-t="how_b">light</em></h2><p class="sm fade" style="max-width:26em;margin:0" data-t="how_p"></p></div>
+  <div class="rail" id="rail"><i></i></div>
+  <div class="mt" id="mt"></div>
+ </section></div>
+
+ <div class="light" data-ch="materials">
+  <section class="mats" id="mats">
+   <div class="wrap"><div class="sec-hd"><h2 class="fade"><span data-t="det_a">Honest</span> <em data-t="det_b">materials</em></h2><p class="lead fade" data-t="det_p"></p></div></div>
+   <div class="wrap"><div class="track mg" id="mg"></div></div>
+  </section>
+ </div>
+
+ <div class="noce"><section class="wrap studio" data-ch="studio">
+  <a class="fr wide fade" href="#/studio" aria-label="The studio"><img src="img/studio.jpg" alt="The Vela studio: a long walnut table of models under arched louvred windows" loading="lazy"></a>
+  <div class="cols"><div><span class="mono fade" data-t="via">Via Tortona 31, Milano</span><h2 class="fade" style="margin-top:22px"><span data-t="table_a">One long</span> <em data-t="table_b">table</em></h2></div><div><p class="fade" data-t="table_p"></p><a class="lnk fade" href="#/studio"><span data-t="meet">Meet the studio</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></div>
+ </section></div>
+</section>
+
+<!-- WORK -->
+<section class="view" data-v="work"><div class="wrap">
+ <div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="nav_work">Work</span></span></h1><div class="sub fade"><span class="mono" data-t="w_count"></span><p data-t="work_lead"></p></div></div>
+ <div class="filters fade" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true" data-t="f_all">All</button><button data-f="residential" aria-pressed="false" data-t="residential">Residential</button><button data-f="workplace" aria-pressed="false" data-t="workplace">Workplace</button><button data-f="retail" aria-pressed="false" data-t="retail">Retail</button></div>
+ <div class="wg" id="wg"></div>
+</div></section>
+
+<!-- SERVICES -->
+<section class="view" data-v="services">
+ <div class="wrap"><div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="nav_services">Services</span></span></h1><div class="sub fade"><span class="mono" data-t="s_three"></span><p data-t="svc_lead"></p></div></div></div>
+ <div class="light"><section class="wrap" style="padding-block:clamp(70px,8vw,115px)"><div class="svc" id="svcRows"></div></section></div>
+ <div class="wrap" style="padding-top:clamp(80px,10vw,150px)"><div class="fr wide fade"><img src="img/studio-sketch.jpg" alt="Pencil plans and sketches on the studio walnut table" loading="lazy"></div></div>
+ <section class="wrap" style="padding:clamp(80px,10vw,150px) var(--g)"><h2 class="fade" style="font-size:clamp(52px,7.4vw,120px);margin-bottom:clamp(50px,6vw,90px)"><span data-t="how_a">From line to</span> <em data-t="how_b">light</em></h2><div class="steps" id="steps"></div></section>
+</section>
+
+<!-- STUDIO -->
+<section class="view" data-v="studio">
+ <div class="wrap"><div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="nav_studio">Studio</span></span></h1><div class="sub fade"><span class="mono" data-t="via">Via Tortona 31, Milano</span><p data-t="studio_lead"></p></div></div>
+ <div class="fr wide fade"><img src="img/studio.jpg" decoding="async" alt="The Vela studio: a long walnut table of models under arched louvred windows"></div>
+ <div class="story"><p class="q fade" data-t="story_q"></p><div class="tx fade" id="story"></div></div>
+ <h2 class="fade" style="font-size:clamp(52px,7.4vw,120px);margin-bottom:clamp(50px,6vw,80px)"><span data-t="team_a">The</span> <em data-t="team_b">people</em></h2>
+ <div class="team fade" id="team"></div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-v="contact"><div class="wrap">
+ <div class="pt"><a class="back" href="#/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 class="pth"><span class="line"><span data-t="c_t1">Start a</span></span><span class="line"><span><em data-t="c_t2">project</em></span></span></h1><div class="sub fade"><span class="mono" data-t="c_reply"></span><p data-t="c_lead"></p></div></div>
+ <div class="ct">
+  <div class="info fade"><div><span class="mono" data-t="visit">Visit</span><span>Via Tortona 31, Milano</span></div><div><span class="mono" data-t="write">Write</span><span>studio@vela.example</span></div><div><span class="mono" data-t="hours">Hours</span><span data-t="hours_v"></span></div></div>
+  <form id="qform" novalidate class="fade">
+   <fieldset class="q"><legend data-t="q1"></legend><div class="chips"><label><input type="radio" name="type" value="home"><span data-t="o_home"></span></label><label><input type="radio" name="type" value="work"><span data-t="o_work"></span></label><label><input type="radio" name="type" value="shop"><span data-t="o_shop"></span></label><label><input type="radio" name="type" value="hotel"><span data-t="o_bar"></span></label></div><span class="err" id="e_type" role="alert"></span></fieldset>
+   <fieldset class="q"><legend data-t="q2"></legend><div class="chips"><label><input type="radio" name="size" value="s"><span>&lt; 100 m²</span></label><label><input type="radio" name="size" value="m"><span>100 – 300 m²</span></label><label><input type="radio" name="size" value="l"><span>300 m² +</span></label></div></fieldset>
+   <fieldset class="q"><legend data-t="q3"></legend><div class="chips"><label><input type="radio" name="when" value="soon"><span data-t="w1"></span></label><label><input type="radio" name="when" value="later"><span data-t="w2"></span></label></div></fieldset>
+   <label class="fld q"><span data-t="name"></span><input name="name" autocomplete="name"><span class="err" id="e_name" role="alert"></span></label>
+   <label class="fld q"><span data-t="email"></span><input name="email" type="email" autocomplete="email"><span class="err" id="e_email" role="alert"></span></label>
+   <label class="fld"><span data-t="msg"></span><textarea name="msg"></textarea></label>
+   <button class="pill" type="submit"><span data-t="send">Send to the studio</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button>
+   <div class="sentbox" role="status"><h3><span data-t="thanks_a"></span> <em data-t="thanks_b"></em></h3><p class="mute" data-t="thanks_p"></p></div>
+  </form>
+ </div>
+</div></section>
+
+<!-- PROJECT -->
+<section class="view" data-v="project" id="proj">
+ <div class="ph"><img id="pImg" alt=""><div class="in"><a class="back" href="#/work"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5"/></svg><span data-t="back">Back</span></a><h1 id="pTitle"></h1><div class="row" id="pRow"></div></div></div>
+ <div class="wrap">
+  <div class="body"><p class="lead fade" id="pLead"></p><div><div class="tx fade" id="pText"></div><dl class="fade" id="pFacts"></dl></div></div>
+  <div id="pGal"></div>
+ </div>
+ <a class="next" id="pNext"><img id="pNextImg" alt=""><div class="in"><span class="mono" data-t="next">Next project</span><h2 id="pNextName"></h2></div></a>
+</section>
+
+<section class="fin" id="fin" data-ch="contact"><div class="bgi"><img src="img/villa-night.jpg" alt="" loading="lazy"></div><div class="in"><span class="mono fade" data-t="fin_eb"></span><h2 class="fade"><span data-t="fin_a">Let's design</span><br><span data-t="fin_b">your</span> <em data-t="fin_c">light</em></h2><a class="pill fade" href="#/contact"><span data-t="start">Start a project</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="ft">
+  <div><p data-t="f_about"></p></div>
+  <div><span class="mono" data-t="f_studio">Studio</span><a href="#/studio">Via Tortona 31</a><a href="#/studio">20144 Milano</a></div>
+  <div><span class="mono" data-t="f_contact">Contact</span><a href="#/contact">studio@vela.example</a><a href="#/contact" data-t="start">Start a project</a></div>
+  <div><span class="mono" data-t="f_follow">Follow</span><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://pinterest.com/" target="_blank" rel="noopener">Pinterest</a></div>
+ </div>
+ <div class="lockup" aria-hidden="true"><svg viewBox="0 0 1000 150"><g transform="translate(0,6) scale(1.38)"><rect x="0.00" y="4.00" width="100.00" height="4.2" fill="currentColor"/><rect x="9.10" y="20.60" width="81.80" height="4.2" fill="currentColor"/><rect x="18.20" y="37.20" width="63.60" height="4.2" fill="currentColor"/><rect x="27.30" y="53.80" width="45.40" height="4.2" fill="currentColor"/><rect x="36.40" y="70.40" width="27.20" height="4.2" fill="currentColor"/><rect x="45.5" y="87" width="9" height="9" fill="currentColor"/></g><text x="178" y="140" font-family="Unbounded" font-weight="300" font-size="176" letter-spacing="44" fill="currentColor" textLength="770" lengthAdjust="spacing">VELA</text><text x="974" y="40" text-anchor="middle" font-family="Inter Tight" font-weight="300" font-size="30" fill="currentColor">©</text></svg></div>
+ <div class="fb"><span>© 2026 Vela Studio</span>
+  <a class="credit" href="https://www.instagram.com/xiera.ai/" target="_blank" rel="noopener" aria-label="Designed by Xiera">designed by <strong><svg class="xm" viewBox="27 27 146 146" aria-hidden="true"><g stroke="currentColor" stroke-width="30" stroke-linecap="round"><line x1="45" y1="45" x2="80" y2="80"/><line x1="155" y1="45" x2="120" y2="80"/><line x1="45" y1="155" x2="80" y2="120"/><line x1="155" y1="155" x2="120" y2="120"/></g><circle cx="100" cy="100" r="13" fill="#2F5BFF"/></svg>iera.ai</strong></a>
+ </div>
+</div></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>const PROJECTS=[
+{id:'casa-brera',name:'Casa Brera',type:'residential',place:{en:'Brera, Milano',it:'Brera, Milano'},year:2025,size:'240 m²',img:'img/casa-exterior.jpg',detail:'img/casa-brera.jpg',gallery:['img/casa-exterior.jpg','img/casa-brera.jpg','img/casa-bedroom.jpg','img/casa-brera-kitchen.jpg','img/casa-detail.jpg'],
+ lead:{en:'A 1930s apartment, opened to the afternoon sun.',it:'Un appartamento anni Trenta, aperto al sole del pomeriggio.'},
+ text:{en:'The owners wanted one thing: to stop switching the lights on at four o\'clock. We took down two partitions, laid travertine through every room and fitted exterior louvres that turn the low western sun into stripes across the floor. The walnut wall hides the kitchen, a library and the door to the bedrooms.',it:'I proprietari volevano una cosa sola: smettere di accendere la luce alle quattro. Abbiamo tolto due tramezzi, posato travertino in ogni stanza e montato frangisole esterni che trasformano il sole basso in strisce sul pavimento. La parete in noce nasconde la cucina, una libreria e la porta delle camere.'},
+ facts:{en:[['Client','Private'],['Scope','Full renovation, joinery'],['Materials','Travertine, walnut, brass'],['Team','Giulia Ferri, Marco Sala']],it:[['Cliente','Privato'],['Lavoro','Ristrutturazione completa, arredi su misura'],['Materiali','Travertino, noce, ottone'],['Team','Giulia Ferri, Marco Sala']]}},
+{id:'villa-lario',name:'Villa Lario',type:'residential',place:{en:'Lake Como',it:'Lago di Como'},year:2024,size:'410 m²',img:'img/villa-night.jpg',detail:'img/villa-detail.jpg',gallery:['img/villa-night.jpg','img/villa-aerial.jpg','img/villa-interior.jpg','img/villa-detail.jpg','img/villa-lario.jpg'],
+ lead:{en:'A low house that lets the lake do the talking.',it:'Una casa bassa che lascia parlare il lago.'},
+ text:{en:'Built into the slope so the road sees only a stone wall. Inside, every room faces west over the water. Timber louvres slide along the whole facade: closed at noon, open at dusk, so the house glows like a lantern from the boats.',it:'Costruita nel pendio, dalla strada si vede solo un muro di pietra. Dentro, ogni stanza guarda a ovest sull\'acqua. I frangisole in legno scorrono lungo tutta la facciata: chiusi a mezzogiorno, aperti al tramonto.'},
+ facts:{en:[['Client','Private'],['Scope','New build, landscape'],['Materials','Concrete, travertine, larch'],['Team','Giulia Ferri, Elena Riva']],it:[['Cliente','Privato'],['Lavoro','Nuova costruzione, paesaggio'],['Materiali','Calcestruzzo, travertino, larice'],['Team','Giulia Ferri, Elena Riva']]}},
+{id:'atelier-tortona',name:'Atelier Tortona',type:'workplace',place:{en:'Tortona, Milano',it:'Tortona, Milano'},year:2024,size:'620 m²',img:'img/atelier-exterior.jpg',detail:'img/atelier-tortona.jpg',gallery:['img/atelier-exterior.jpg','img/atelier-tortona.jpg','img/atelier-interior.jpg','img/atelier-detail.jpg','img/process-site.jpg'],
+ lead:{en:'A former print works, now a studio for forty people.',it:'Un\'ex tipografia, oggi studio per quaranta persone.'},
+ text:{en:'We kept the steel trusses and the north-light roof, and put everything new on wheels or on one long oak table. Meeting rooms are boxes of fluted glass, so the light reaches the back of the hall.',it:'Abbiamo tenuto le capriate in acciaio e il tetto a shed, e messo tutto il nuovo su ruote o su un lungo tavolo di rovere. Le sale riunioni sono scatole di vetro cannettato.'},
+ facts:{en:[['Client','A design agency'],['Scope','Interior, furniture'],['Materials','Oak, fluted glass, steel'],['Team','Marco Sala, Luca Bassi']],it:[['Cliente','Un\'agenzia di design'],['Lavoro','Interni, arredi'],['Materiali','Rovere, vetro cannettato, acciaio'],['Team','Marco Sala, Luca Bassi']]}},
+{id:'negozio-solferino',name:'Negozio Solferino',type:'retail',place:{en:'Brera, Milano',it:'Brera, Milano'},year:2023,size:'90 m²',img:'img/negozio-facade.jpg',detail:'img/negozio-solferino.jpg',gallery:['img/negozio-facade.jpg','img/negozio-solferino.jpg','img/negozio-interior.jpg','img/negozio-detail.jpg'],
+ lead:{en:'A small leather shop where every bag has a shelf of its own.',it:'Una piccola pelletteria dove ogni borsa ha il suo ripiano.'},
+ text:{en:'Ninety square metres, one window. We lined the walls in walnut niches lit from inside and left the middle of the room empty except for one travertine table, where bags are opened and tried.',it:'Novanta metri quadri, una vetrina. Pareti a nicchie in noce illuminate da dentro e al centro un solo tavolo in travertino.'},
+ facts:{en:[['Client','A leather brand'],['Scope','Shop interior, lighting'],['Materials','Walnut, travertine, brass'],['Team','Elena Riva']],it:[['Cliente','Un marchio di pelletteria'],['Lavoro','Interni, illuminazione'],['Materiali','Noce, travertino, ottone'],['Team','Elena Riva']]}},
+{id:'loft-navigli',name:'Loft Navigli',type:'residential',place:{en:'Navigli, Milano',it:'Navigli, Milano'},year:2023,size:'180 m²',img:'img/loft-canal.jpg',after:'img/loft-navigli.jpg',before:'img/loft-navigli-before.jpg',detail:'img/loft-navigli.jpg',gallery:['img/loft-canal.jpg','img/loft-navigli.jpg','img/loft-detail.jpg'],
+ lead:{en:'An old canal-side workshop, turned into a home.',it:'Una vecchia bottega sul canale, diventata casa.'},
+ text:{en:'It had one window and a concrete floor stained with oil. We cut a long skylight into the roof, poured a new floor and built a walnut box in the middle for sleeping and bathing. Drag the line to see it before.',it:'Aveva una sola finestra e un pavimento macchiato d\'olio. Abbiamo aperto un lungo lucernario e costruito al centro una scatola in noce per dormire e lavarsi. Trascina la linea per vedere com\'era.'},
+ facts:{en:[['Client','Private'],['Scope','Conversion, joinery'],['Materials','Polished concrete, walnut, linen'],['Team','Marco Sala, Sara Conti']],it:[['Cliente','Privato'],['Lavoro','Riconversione, arredi'],['Materiali','Cemento lucido, noce, lino'],['Team','Marco Sala, Sara Conti']]}}
+];
+</script>
+<script>const T={
+en:{start:'Start a project',nav_home:'Home',nav_work:'Work',nav_services:'Services',nav_studio:'Studio',nav_contact:'Contact',h1a:'Quiet spaces',h1b:'that',h1c:'last',hero_meta:'Architecture and interiors · Milano · since 2014',hero_p:'Designed around one thing: how daylight moves through a room.',see_work:'See the work',statement:'We design homes, workplaces and shops in Milan and on Lake Como around one material nobody can buy: daylight. If a room needs a lamp at noon, we have not finished.',eb_studio:'The studio',meet:'Meet the studio',view_p:'View project',det_a:'Honest',det_b:'materials',det_p:'Travertine, walnut, plaster and brass. A few materials, chosen for how they hold the light and how they age.',what_a:'What we',what_b:'do',svc_lead:'From the first sketch to the last bronze handle. One team follows your project the whole way.',via:'Via Tortona 31, Milano',table_a:'One long',table_b:'table',table_p:'Every project starts at the same walnut table, with a cardboard model and the client beside us. We light it with a torch at different hours and change it until the morning feels right.',fin_eb:'Taking new projects for 2027',fin_a:"Let's design",fin_b:'your',fin_c:'light',back:'Back',w_count:'Five projects, 2023 – 2025',work_lead:'Homes, workplaces and shops. Each one built around the light it gets.',f_all:'All',residential:'Residential',workplace:'Workplace',retail:'Retail',s_three:'Three disciplines, one team',how_a:'From line to',how_b:'light',how_p:'Four steps, the same for a kitchen or a lake house. One architect follows your project through all of them.',sel_a:'Selected',sel_b:'works',all_work:'All projects',fig1:'Fig. 01 · Pavilion, front elevation',ch_vela:'Vela',ch_idea:'Idea',ch_works:'Works',ch_method:'Method',ch_materials:'Materials',ch_studio:'Studio',ch_contact:'Contact',ch_idea_l:'02 — The idea',studio_lead:'Six people and one long table in Via Tortona, taking on about eight projects a year.',story_q:'A sail is cloth that works with the wind, not against it. We design rooms the same way.',team_a:'The',team_b:'people',c_t1:'Start a',c_t2:'project',c_reply:'Replies within two working days',c_lead:'Tell us a little about the space. Giulia reads every message herself.',visit:'Visit',write:'Write',hours:'Hours',hours_v:'Mon – Fri, 9:30 – 18:30',q1:'What are we designing?',o_home:'A home',o_work:'A workplace',o_shop:'A shop',o_bar:'A restaurant or hotel',q2:'How big is it?',q3:'When would you like to start?',w1:'In the next 3 months',w2:'Later this year',name:'Your name',email:'Email',msg:'Tell us about the space',send:'Send to the studio',thanks_a:'Thank',thanks_b:'you',thanks_p:'Your message is with the studio. Giulia will write back within two working days.',next:'Next project',f_about:'Architecture and interiors, designed around daylight. Milano and Lake Como.',f_studio:'Studio',f_contact:'Contact',f_follow:'Follow',before:'Before',after:'After',place:'Place',year:'Year',size:'Size',e_type:'Choose one, so we know who to send you to.',e_name:'Tell us your name.',e_email:'We need an email to reply to.'},
+it:{start:'Inizia un progetto',nav_home:'Home',nav_work:'Progetti',nav_services:'Servizi',nav_studio:'Studio',nav_contact:'Contatti',h1a:'Spazi quieti',h1b:'che',h1c:'durano',hero_meta:'Architettura e interni · Milano · dal 2014',hero_p:'Pensati attorno a una cosa sola: come la luce del giorno attraversa una stanza.',see_work:'Guarda i progetti',statement:'Progettiamo case, uffici e negozi a Milano e sul Lago di Como attorno a un materiale che nessuno può comprare: la luce del giorno. Se a mezzogiorno serve una lampada, non abbiamo finito.',eb_studio:'Lo studio',meet:'Conosci lo studio',view_p:'Vedi il progetto',det_a:'Materiali',det_b:'onesti',det_p:'Travertino, noce, intonaco e ottone. Pochi materiali, scelti per come trattengono la luce e come invecchiano.',what_a:'Cosa',what_b:'facciamo',svc_lead:'Dal primo schizzo all\'ultima maniglia in bronzo. Un solo team segue il progetto dall\'inizio alla fine.',via:'Via Tortona 31, Milano',table_a:'Un lungo',table_b:'tavolo',table_p:'Ogni progetto comincia allo stesso tavolo in noce, con un modello in cartone e il cliente accanto a noi. Lo illuminiamo con una torcia a ore diverse e lo cambiamo finché il mattino non è giusto.',fin_eb:'Nuovi progetti per il 2027',fin_a:'Progettiamo',fin_b:'la tua',fin_c:'luce',back:'Indietro',w_count:'Cinque progetti, 2023 – 2025',work_lead:'Case, uffici e negozi. Ognuno costruito attorno alla luce che riceve.',f_all:'Tutti',residential:'Residenziale',workplace:'Uffici',retail:'Negozi',s_three:'Tre discipline, un solo team',how_a:'Dalla linea alla',how_b:'luce',how_p:'Quattro passi, uguali per una cucina o una casa sul lago. Un solo architetto segue il progetto in tutti.',sel_a:'Progetti',sel_b:'scelti',all_work:'Tutti i progetti',fig1:'Fig. 01 · Padiglione, prospetto',ch_vela:'Vela',ch_idea:'Idea',ch_works:'Progetti',ch_method:'Metodo',ch_materials:'Materiali',ch_studio:'Studio',ch_contact:'Contatti',ch_idea_l:'02 — L\'idea',studio_lead:'Sei persone e un lungo tavolo in via Tortona, con circa otto progetti l\'anno.',story_q:'Una vela è tela che lavora con il vento, non contro. Progettiamo le stanze allo stesso modo.',team_a:'Le',team_b:'persone',c_t1:'Inizia un',c_t2:'progetto',c_reply:'Risposta entro due giorni lavorativi',c_lead:'Raccontaci qualcosa dello spazio. Giulia legge ogni messaggio di persona.',visit:'Vieni a trovarci',write:'Scrivici',hours:'Orari',hours_v:'Lun – Ven, 9:30 – 18:30',q1:'Cosa progettiamo?',o_home:'Una casa',o_work:'Un ufficio',o_shop:'Un negozio',o_bar:'Un ristorante o hotel',q2:'Quanto è grande?',q3:'Quando vorresti iniziare?',w1:'Nei prossimi 3 mesi',w2:'Più avanti quest\'anno',name:'Il tuo nome',email:'Email',msg:'Raccontaci lo spazio',send:'Invia allo studio',thanks_a:'Grazie',thanks_b:'mille',thanks_p:'Il tuo messaggio è arrivato. Giulia ti risponderà entro due giorni lavorativi.',next:'Prossimo progetto',f_about:'Architettura e interni, pensati attorno alla luce. Milano e Lago di Como.',f_studio:'Studio',f_contact:'Contatti',f_follow:'Seguici',before:'Prima',after:'Dopo',place:'Luogo',year:'Anno',size:'Superficie',e_type:'Scegline uno.',e_name:'Scrivi il tuo nome.',e_email:'Serve un\'email per risponderti.'}};
+
+const SVC={en:[['Architecture','New houses and renovations, from planning permission to the last site visit.',['New build','Renovation','Planning and permits','Site supervision']],['Interiors','Rooms planned around light, storage and the way you actually live.',['Space planning','Lighting design','Materials and finishes','Art and objects']],['Joinery','Walnut walls, kitchens and furniture drawn by us and built by workshops in Brianza.',['Kitchens','Wardrobes and libraries','Loose furniture','Brass details']]],
+it:[['Architettura','Nuove case e ristrutturazioni, dai permessi all\'ultimo sopralluogo.',['Nuova costruzione','Ristrutturazione','Pratiche e permessi','Direzione lavori']],['Interni','Stanze pensate attorno alla luce, allo spazio e al modo in cui vivi davvero.',['Distribuzione degli spazi','Progetto luci','Materiali e finiture','Arte e oggetti']],['Arredi su misura','Pareti in noce, cucine e mobili disegnati da noi e costruiti da botteghe in Brianza.',['Cucine','Armadi e librerie','Mobili','Dettagli in ottone']]]};
+const STEPS={en:[['Listen','We visit the space at two different hours and ask how you spend a normal Tuesday.'],['Draw','Plans, a cardboard model and a materials board you can hold in your hands.'],['Build','We choose the builders with you and are on site every week until handover.'],['Live','Six months later we come back, check every door and fix what needs fixing.']],
+it:[['Ascoltare','Visitiamo lo spazio a due ore diverse e ti chiediamo come passi un martedì qualunque.'],['Disegnare','Piante, un modello in cartone e una tavola dei materiali da tenere in mano.'],['Costruire','Scegliamo insieme le imprese e siamo in cantiere ogni settimana fino alla consegna.'],['Abitare','Dopo sei mesi torniamo, controlliamo ogni porta e sistemiamo quello che serve.']]};
+const TEAM=[['Giulia Ferri',{en:'Founder, architect',it:'Fondatrice, architetto'}],['Marco Sala',{en:'Partner, architect',it:'Socio, architetto'}],['Elena Riva',{en:'Interiors lead',it:'Responsabile interni'}],['Luca Bassi',{en:'Lighting and joinery',it:'Luci e arredi'}],['Sara Conti',{en:'Architect',it:'Architetto'}],['Tommaso Neri',{en:'Studio manager',it:'Gestione studio'}]];
+const STORY={en:['Giulia Ferri opened Vela in 2014 in a ground-floor room on Via Tortona, with one client and a borrowed drawing table. The client was her aunt, who wanted more light in a dark kitchen in Città Studi.','We still work from the same street, now on the first floor, around a table long enough for six people and a dozen models. We take on about eight projects a year, so the person who draws your home is also the one standing in it with the builders.','Vela means sail. A sail is cloth that works with the wind instead of against it. We try to design rooms the same way: working with the sun, the street and the people already living there.'],
+it:['Giulia Ferri ha aperto Vela nel 2014 in una stanza al piano terra in via Tortona, con un solo cliente e un tavolo da disegno in prestito. Il cliente era sua zia, che voleva più luce in una cucina buia a Città Studi.','Lavoriamo ancora nella stessa via, ora al primo piano, attorno a un tavolo abbastanza lungo per sei persone e una dozzina di modelli. Seguiamo circa otto progetti l\'anno, così chi disegna la tua casa è anche chi ci entra con le imprese.','Vela vuol dire vela. Una vela è tela che lavora con il vento, non contro. Proviamo a progettare le stanze allo stesso modo: con il sole, la strada e le persone che già ci vivono.']};
+
+const MATS=[
+ {img:'img/material-travertine.jpg',c:'M-01',t:{en:'Travertine',it:'Travertino'},p:{en:'Honed Roman travertine, laid in long slabs through every room.',it:'Travertino romano levigato, posato in lastre lunghe in ogni stanza.'}},
+ {img:'img/material-walnut.jpg',c:'M-02',t:{en:'Walnut',it:'Noce'},p:{en:'Oiled, never lacquered, so it darkens slowly with the years.',it:'Oliato, mai laccato, così scurisce lentamente con gli anni.'}},
+ {img:'img/villa-detail.jpg',c:'M-03',t:{en:'Louvres',it:'Frangisole'},p:{en:'Timber screens that turn hard sun into soft stripes on the floor.',it:'Schermi in legno che trasformano il sole in strisce morbide sul pavimento.'}},
+ {img:'img/negozio-detail.jpg',c:'M-04',t:{en:'Brass',it:'Ottone'},p:{en:'Brushed by hand for handles, edges and the thin lines between materials.',it:'Spazzolato a mano per maniglie, bordi e le linee sottili tra i materiali.'}},
+ {img:'img/atelier-detail.jpg',c:'M-05',t:{en:'Lime plaster',it:'Intonaco di calce'},p:{en:'Laid on old brick, so the walls still breathe.',it:'Steso su mattoni antichi, perché i muri respirino ancora.'}},
+ {img:'img/studio-materials.jpg',c:'M-06',t:{en:'The board',it:'La tavola'},p:{en:'Every client takes home a tray of the real samples before we build.',it:'Ogni cliente porta a casa una tavola con i campioni veri, prima di costruire.'}}];
+const STEP_IMG=['img/studio-models.jpg','img/studio-sketch.jpg','img/loft-navigli-before.jpg','img/loft-navigli.jpg'];
+const CH=['vela','idea','works','method','materials','studio','contact'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='en';try{L=localStorage.getItem('vela_l')||'en'}catch(e){}
+const fine=matchMedia('(pointer:fine)').matches,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>';
+const t=k=>(T[L]&&T[L][k])||T.en[k]||k;
+let curF='all',view='',curP=null,booted=false,curW=0;
+gsap.registerPlugin(ScrollTrigger);
+
+function words(el){const tx=el.textContent;el.innerHTML=tx.split(/(\s+)/).map(w=>/^\s+$/.test(w)?w:`<span class="w">${w}</span>`).join('');el.setAttribute('aria-label',tx)}
+const two=n=>String(n).padStart(2,'0');
+function render(){
+ document.documentElement.lang=L;
+ $$('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+ words($('#stmt'));
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ /* works index */
+ $('#wl').innerHTML=PROJECTS.map((p,i)=>`<article class="wr" data-p="${p.id}" data-i="${i}" tabindex="0" role="link" aria-label="${p.name}"><div class="fr thumb"><img src="${p.img}" alt="" loading="lazy"></div><span class="mono">${two(i+1)}</span><h3>${p.name}</h3><div class="meta">${p.place[L]}<br>${p.year}</div></article>`).join('');
+ $('#wvf').innerHTML=PROJECTS.map((p,i)=>`<img src="${p.img}" loading="lazy" decoding="async" alt="${p.name}, ${p.place[L]}" class="${i===curW?'on':''}">`).join('');
+ setW(curW);
+ $$('#wl .wr').forEach(r=>{const f=()=>setW(+r.dataset.i);r.addEventListener('mouseenter',f);r.addEventListener('focus',f)});
+ /* method */
+ $('#mt').innerHTML=STEPS[L].map((s,i)=>`<div class="fade"><div class="fr"><img src="${STEP_IMG[i]}" alt="" loading="lazy"></div><span class="mono">${['I','II','III','IV'][i]} · ${two(i+1)}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('');
+ /* materials */
+ $('#mg').innerHTML=MATS.map(m=>`<div class="card"><div class="fr"><img src="${m.img}" alt="${m.t[L]}" loading="lazy"></div><div class="row"><h4>${m.t[L]}</h4><span class="mono">${m.c}</span></div><p>${m.p[L]}</p></div>`).join('');
+ /* inner pages */
+ $('#svcRows').innerHTML=SVC[L].map((s,i)=>`<div class="r fade"><span class="mono">${two(i+1)}</span><h3>${s[0]}</h3><p>${s[1]}<small>${s[2].join(' · ')}</small></p></div>`).join('');
+ $('#wg').innerHTML=PROJECTS.map((p,i)=>`<article class="wi fade" data-p="${p.id}" data-type="${p.type}" tabindex="0" role="link" aria-label="${p.name}"><div class="fr"><img src="${p.img}" alt="${p.name}, ${p.place[L]}" loading="lazy"></div><h3>${p.name}</h3><div class="sm"><span>${t(p.type)} · ${p.place[L]}</span><span>${p.year}</span></div></article>`).join('');
+ $('#steps').innerHTML=STEPS[L].map((s,i)=>`<div class="fade"><span class="mono">${['I','II','III','IV'][i]}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('');
+ $('#team').innerHTML=TEAM.map(m=>`<div><h4>${m[0]}</h4><span class="sm">${m[1][L]}</span></div>`).join('');
+ $('#story').innerHTML=STORY[L].map(p=>`<p>${p}</p>`).join('');
+ filter(curF);bind();if(curP)fillP(curP);
+ if(booted)scenes();
+}
+function setW(i){curW=i;$$('#wvf img').forEach((im,k)=>im.classList.toggle('on',k===i));const p=PROJECTS[i];$('#wvc').textContent=`${two(i+1)} · ${t(p.type)} · ${p.size}`}
+function filter(f){curF=f;$$('.filters button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));$$('#wg .wi').forEach(c=>c.classList.toggle('out',f!=='all'&&c.dataset.type!==f));ScrollTrigger.refresh()}
+$$('.filters button').forEach(c=>c.onclick=()=>filter(c.dataset.f));
+$$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('vela_l',L)}catch(e){}render()});
+function bind(){$$('[data-p]').forEach(c=>{c.onclick=()=>go('#/project/'+c.dataset.p);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}})}
+
+/* project page */
+function fillP(id){const i=PROJECTS.findIndex(p=>p.id===id);if(i<0)return;const p=PROJECTS[i],n=PROJECTS[(i+1)%PROJECTS.length];curP=id;
+ $('#pImg').src=p.img;$('#pImg').alt=`${p.name}, ${p.place[L]}`;$('#pTitle').innerHTML=`<span class="line"><span>${p.name}</span></span>`;
+ $('#pRow').innerHTML=`<span class="mono">${t(p.type)}</span><span class="mono">${p.place[L]}</span><span class="mono">${p.year}</span><span class="mono">${p.size}</span>`;
+ $('#pLead').textContent=p.lead[L];$('#pText').innerHTML=`<p>${p.text[L]}</p>`;
+ $('#pFacts').innerHTML=p.facts[L].map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+ const g=p.gallery.slice(1);let h='';
+ if(g.length)h+=`<div class="pg">${g.map((s,k)=>`<div class="fr fade ${g.length%2&&k===g.length-1?'w':''}"><img src="${s}" alt="${p.name}" loading="lazy"></div>`).join('')}</div>`;
+ if(p.before)h+=`<div class="ba fade" id="ba"><img src="${p.after||p.img}" alt="${p.name}, after"><img class="before" src="${p.before}" alt="${p.name}, before"><span class="lb l1 mono">${t('before')}</span><span class="lb l2 mono">${t('after')}</span><div class="hand"></div></div>`;
+ $('#pGal').innerHTML=h;$('#pNextName').innerHTML=n.name;$('#pNextImg').src=n.img;$('#pNextImg').alt=n.name;$('#pNext').href='#/project/'+n.id;$('#pNext').onclick=e=>{e.preventDefault();go('#/project/'+n.id)};bindBA()}
+function bindBA(){const b=$('#ba');if(!b)return;const set=x=>{const r=b.getBoundingClientRect();const p=Math.min(1,Math.max(0,(x-r.left)/r.width));b.querySelector('.before').style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;b.querySelector('.hand').style.left=p*100+'%'};let d=false;b.onpointerdown=e=>{d=true;b.setPointerCapture(e.pointerId);set(e.clientX)};b.onpointermove=e=>{if(d)set(e.clientX)};b.onpointerup=b.onpointercancel=()=>d=false}
+
+/* drawer */
+const dr=$('#drawer'),bg=$('#burger');
+$$('#drawer nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();menu(false);go(a.getAttribute('href'))}));
+function menu(o){dr.classList.toggle('open',o);dr.setAttribute('aria-hidden',!o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu');if(o)setTimeout(()=>dr.querySelector('.x').focus(),80);else bg.focus({preventScroll:true});lenis&&(o?lenis.stop():lenis.start())}
+bg.onclick=()=>menu(true);$$('[data-close]').forEach(e=>e.onclick=()=>menu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))menu(false)});
+
+/* form */
+$('#qform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let ok=true;const er=(id,bad)=>{$('#'+id).textContent=bad?t(id):'';if(bad)ok=false};
+ er('e_type',!f.type.value);er('e_name',!f.name.value.trim());er('e_email',!/^\S+@\S+\.\S+$/.test(f.email.value));
+ if(!ok){const first=f.querySelector('.err:not(:empty)');first&&first.closest('.q').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const b=f.querySelector('button[type=submit] span');b.textContent='…';setTimeout(()=>{f.classList.add('sent');f.scrollIntoView({behavior:'smooth',block:'center'})},700)});
+
+/* header + chapter index */
+const hdr=$('#hdr');let ly=0;
+const onLightAt=y=>$$('.view.on .light,.view.on .pietra').some(l=>{const r=l.getBoundingClientRect();return r.top<y&&r.bottom>y});
+function hdrState(){const y=scrollY;const top=view==='home'||view==='project'?y<innerHeight-100:y<40;hdr.classList.toggle('solid',!top);
+ hdr.classList.toggle('on-light',!top&&onLightAt(46));
+ hdr.classList.toggle('hide',y>ly&&y>300&&!dr.classList.contains('open'));ly=y}
+addEventListener('scroll',hdrState,{passive:true});
+
+/* smooth scroll on mouse */
+let lenis=null;if(fine&&!RM&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:.95});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(tm=>lenis.raf(tm*1000));gsap.ticker.lagSmoothing(0)}
+
+/* scroll scenes: calm fades, the drawing draws itself, the rail fills. No image zoom anywhere. */
+function scenes(){ScrollTrigger.getAll().forEach(s=>s.kill());const V='.view.on ';
+ if(RM){$$('.fade').forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('#dwg [pathLength]').forEach(p=>p.style.strokeDashoffset=0);return}
+ $$(V+'.fade,#fin .fade').forEach(el=>{gsap.fromTo(el,{opacity:0,y:22},{opacity:1,y:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}})});
+ if(view==='home'){
+  const ws=$$('#stmt .w');ScrollTrigger.create({trigger:'#stmt',start:'top 78%',end:'bottom 45%',scrub:true,onUpdate:s=>{const n=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle('lit',i<n))}});
+  const ps=$$('#dwg [pathLength]');gsap.fromTo(ps,{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',stagger:.08,scrollTrigger:{trigger:'#dwg',start:'top 85%',end:'bottom 55%',scrub:1}});
+  gsap.fromTo('#dwg .lbl',{opacity:0},{opacity:1,stagger:.1,scrollTrigger:{trigger:'#dwg',start:'top 55%',once:true}});
+  gsap.fromTo('#rail i',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#mt',start:'top 85%',end:'bottom 70%',scrub:true}});
+  if(fine)gsap.to('#heroIn,#heroLow',{opacity:0,y:-40,ease:'none',scrollTrigger:{trigger:'#hero',start:'10% top',end:'60% top',scrub:true}});
+  const tr=$('#mg');const hz=fine&&innerWidth>560;if(tr&&!hz){let nd=0;ScrollTrigger.create({trigger:'#mats',start:'top 60%',onEnter:()=>{if(nd++)return;setTimeout(()=>{if(tr.scrollLeft>4)return;tr.style.scrollSnapType='none';tr.scrollTo({left:90,behavior:'smooth'});setTimeout(()=>{tr.scrollTo({left:0,behavior:'smooth'});setTimeout(()=>{tr.style.scrollSnapType=''},700)},750)},300)}})}if(hz&&tr){const dist=()=>Math.max(0,tr.getBoundingClientRect().left-gsap.getProperty(tr,'x')+tr.scrollWidth-innerWidth+48);gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#mats',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true}})}
+  else $$('#mg .card').forEach(c=>gsap.fromTo(c,{opacity:0,y:24},{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%',once:true}}));
+  if(fine)gsap.fromTo('#heroDim',{opacity:0},{opacity:.75,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+ }
+ ScrollTrigger.refresh()}
+
+/* entrance for each page */
+function enter(){
+ if(view==='home'){gsap.to('#heroMedia',{opacity:1,duration:RM?0:2.4,ease:'power2.out'});if(RM)return;gsap.fromTo('#h1 .line>span',{yPercent:110},{yPercent:0,duration:1.6,ease:'expo.out',stagger:.12,delay:.5});gsap.fromTo('#hero .hf',{opacity:0,y:14},{opacity:1,y:0,duration:1.4,ease:'power3.out',stagger:.1,delay:.9})}
+ else if(RM)return;
+ else if(view==='project'){gsap.fromTo('#pTitle .line>span',{yPercent:110},{yPercent:0,duration:1.5,ease:'expo.out',delay:.1});gsap.fromTo('#pImg',{opacity:0},{opacity:1,duration:1.6,ease:'power2.out'});gsap.fromTo('#pRow',{opacity:0},{opacity:1,duration:1.2,delay:.5})}
+ else gsap.fromTo('.view.on .pth .line>span',{yPercent:110},{yPercent:0,duration:1.5,ease:'expo.out',stagger:.1,delay:.1})}
+
+/* router with louvre transition */
+const LV=$$('#lv i');let busy=false;
+function go(h){if(h===location.hash||busy){if(h===location.hash)route();return}
+ if(RM){location.hash=h;return}busy=true;
+ gsap.timeline({onComplete:()=>{location.hash=h}}).set(LV,{transformOrigin:'top'}).to(LV,{scaleY:1,duration:.55,ease:'power3.inOut',stagger:.05})}
+function route(){const h=location.hash.replace(/^#\/?/,'');let v=h.split('/')[0]||'home',pid=null;
+ if(v==='project'){pid=h.split('/')[1];if(!PROJECTS.some(p=>p.id===pid))v='work'}
+ if(!['home','work','services','studio','contact','project'].includes(v))v='home';
+ view=v;$$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
+ $$('#drawer nav a').forEach(a=>{const on=a.getAttribute('href')===('#/'+(v==='home'?'':v));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ $('#fin').style.display=(v==='contact')?'none':'';
+ if(v==='project'){curP=pid;fillP(pid)}else curP=null;
+ lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0);
+ ly=0;hdr.classList.remove('hide');hdrState();
+ requestAnimationFrame(()=>{scenes();if(booted){enter();if(!RM&&gsap.getProperty(LV[0],'scaleY')>0)gsap.timeline({onComplete:()=>busy=false}).set(LV,{transformOrigin:'bottom'}).to(LV,{scaleY:0,duration:.7,ease:'power3.inOut',stagger:.05});else busy=false}})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(!a||a.closest('#drawer'))return;e.preventDefault();go(a.getAttribute('href'))});
+addEventListener('hashchange',route);
+
+/* boot: preloader builds the mark, then lifts */
+try{history.scrollRestoration='manual'}catch(e){}
+render();route();
+const pre=$('#pre');
+function boot(){booted=true;document.body.classList.remove('lock');enter();scenes()}
+if(RM){pre.remove();boot()}else{requestAnimationFrame(()=>pre.classList.add('go'));setTimeout(()=>{pre.classList.add('done');boot();setTimeout(()=>pre.remove(),1300)},1750)}
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
